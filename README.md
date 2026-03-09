@@ -2,6 +2,8 @@
 
 Telegram sticker semantic search and Alma integration kit.
 
+中文说明见：[`README.zh-CN.md`](README.zh-CN.md)
+
 This repository bundles:
 
 - An Alma plugin scaffold at `plugins/telegram-stickers-brain`
