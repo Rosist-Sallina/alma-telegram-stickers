@@ -1,0 +1,4 @@
+.DS_Store
+plugins/telegram-stickers-brain/node_modules/
+plugins/telegram-stickers-brain/*.tsbuildinfo
+

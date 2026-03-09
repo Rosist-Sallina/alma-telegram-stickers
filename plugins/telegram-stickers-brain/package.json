@@ -1,0 +1,17 @@
+{
+  "name": "telegram-stickers-brain",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Alma-native Telegram sticker sync and semantic search plugin",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tobilu/qmd": "^1.1.5"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "alma-plugin-api": "^0.1.2",
+    "typescript": "^5.9.2"
+  }
+}

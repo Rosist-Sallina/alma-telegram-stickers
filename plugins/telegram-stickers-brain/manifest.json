@@ -1,0 +1,94 @@
+{
+  "id": "telegram-stickers-brain",
+  "name": "Telegram Stickers Brain",
+  "version": "0.1.0",
+  "description": "Semantic Telegram sticker sync and search for Alma using Gemini vision and QMD.",
+  "author": {
+    "name": "Alma Community"
+  },
+  "main": "main.js",
+  "engines": {
+    "alma": "^0.1.0"
+  },
+  "type": "tool",
+  "permissions": [
+    "network:fetch",
+    "network:localhost",
+    "tools:register",
+    "notifications"
+  ],
+  "activationEvents": [
+    "onStartup"
+  ],
+  "contributes": {
+    "tools": [
+      {
+        "id": "telegram-stickers-brain.sync_sticker_set_by_name",
+        "name": "Sync Sticker Set",
+        "description": "Queue a Telegram sticker set for background sync by set name or addstickers URL."
+      },
+      {
+        "id": "telegram-stickers-brain.search_sticker_by_semantics",
+        "name": "Search Sticker By Semantics",
+        "description": "Find a sticker by emotion, action, or visual description and return a Telegram sticker file_id."
+      },
+      {
+        "id": "telegram-stickers-brain.get_sticker_stats",
+        "name": "Get Sticker Stats",
+        "description": "Show indexed sticker counts and queue status."
+      }
+    ],
+    "commands": [
+      {
+        "id": "telegram-stickers-brain.setApiKey",
+        "title": "Set Gemini API Key",
+        "category": "Telegram Stickers Brain"
+      },
+      {
+        "id": "telegram-stickers-brain.syncSet",
+        "title": "Sync Sticker Set",
+        "category": "Telegram Stickers Brain"
+      },
+      {
+        "id": "telegram-stickers-brain.rebuildIndex",
+        "title": "Rebuild Sticker Index",
+        "category": "Telegram Stickers Brain"
+      },
+      {
+        "id": "telegram-stickers-brain.status",
+        "title": "Show Sticker Plugin Status",
+        "category": "Telegram Stickers Brain"
+      },
+      {
+        "id": "telegram-stickers-brain.clearQueue",
+        "title": "Clear Sticker Sync Queue",
+        "category": "Telegram Stickers Brain"
+      }
+    ],
+    "configuration": {
+      "title": "Telegram Stickers Brain",
+      "properties": {
+        "telegramStickersBrain.vlmModel": {
+          "type": "string",
+          "default": "gemini-3.1-flash-lite-preview",
+          "description": "Gemini vision model used to describe stickers during sync."
+        },
+        "telegramStickersBrain.autoCollect": {
+          "type": "boolean",
+          "default": false,
+          "description": "Reserved for future automatic set collection. Currently not active."
+        },
+        "telegramStickersBrain.notifyChatId": {
+          "type": "string",
+          "default": "5302056006",
+          "description": "Telegram chat ID that receives sync start/finish notifications."
+        },
+        "telegramStickersBrain.collectionName": {
+          "type": "string",
+          "default": "stickers",
+          "description": "QMD collection name used for sticker metadata files."
+        }
+      }
+    }
+  }
+}
